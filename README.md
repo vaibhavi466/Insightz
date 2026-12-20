@@ -15,7 +15,7 @@
 
 A full walkthrough: upload, AI summaries, cited answers, the "not in the documents" guardrail and cross-document analysis.
 
-https://github.com/user-attachments/assets/7a92d3e3-4a05-4934-9a22-e83190a241af
+https://github.com/user-attachments/assets/8aa4f2f4-9224-4dad-8f77-17e186dd68eb
 
 Insightz is a multi-tenant Retrieval-Augmented Generation (RAG) application. Users upload PDFs and images into a private library; Insightz extracts the text page by page, classifies and summarizes each document, and indexes it for semantic search. Questions are answered **only from the user's own documents**, with a citation to the exact file and page, and the system says so plainly when the answer isn't in the documents.
 
