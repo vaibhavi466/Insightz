@@ -730,7 +730,7 @@
             });
             const data = await res.json();
             if (!res.ok) { out.innerText = "Search failed: " + (data.detail || res.status); return; }
-            out.innerText = data.answer + "\n\n[" + data.citation + "]";
+            out.innerText = data.citation ? data.answer + "\n\n[" + data.citation + "]" : data.answer;
         } catch (e) { out.innerText = "Error searching: " + e.message; }
     }
 

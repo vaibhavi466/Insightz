@@ -50,6 +50,7 @@ ALLOWED_ORIGINS = [
 ]
 MAX_UPLOAD_SIZE_MB = int(os.getenv("MAX_UPLOAD_SIZE_MB", "20"))
 ALLOWED_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".webp"}
+NOT_FOUND_PHRASE = "I cannot find the answer in the provided documents."
 
 security = HTTPBearer()
 
@@ -239,7 +240,7 @@ def search_documents(req: SearchRequest, current_user: str = Depends(get_current
         qa_prompt_template = (
             "You are an intelligent document analyst. Use only the following context to answer the question at the end.\n"
             "If you do not know the answer or if the context does not contain enough information, say exactly "
-            "\"I cannot find the answer in the provided documents.\". Do not try to make up or hypothesize an answer.\n\n"
+            f"\"{NOT_FOUND_PHRASE}\". Do not try to make up or hypothesize an answer.\n\n"
             "Context:\n{context}\n\n"
             "Question: {question}\n\n"
             "Answer:"
@@ -260,8 +261,12 @@ def search_documents(req: SearchRequest, current_user: str = Depends(get_current
             if doc.metadata.get('owner') == current_user
         ]
         
+        answer = response['result']
         citation = "Source: Unknown"
-        if source_docs:
+        if NOT_FOUND_PHRASE.lower() in answer.lower():
+            # The documents don't answer the question, so there is no source to cite.
+            citation = None
+        elif source_docs:
             source_file = source_docs[0].metadata.get('source', 'Unknown')
             source_page = source_docs[0].metadata.get('page', 'Unknown')
             citation = f"Source: {source_file} (Page {source_page})"
@@ -275,7 +280,7 @@ def search_documents(req: SearchRequest, current_user: str = Depends(get_current
                 "latency_ms": latency_ms
             }
         )
-        return {"answer": response['result'], "citation": citation}
+        return {"answer": answer, "citation": citation}
     except Exception as e:
         error_msg = str(e)
         if "API key not valid" in error_msg or "API_KEY_INVALID" in error_msg:

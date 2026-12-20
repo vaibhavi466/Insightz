@@ -23,6 +23,32 @@ Insightz is a multi-tenant Retrieval-Augmented Generation (RAG) application. Use
 
 ---
 
+## 👥 Project Background
+
+Insightz started as a **team project** in December 2025. That first version had
+the core idea working: uploading documents, Gemini-based question answering and a
+simple web interface.
+
+After the team project ended, I continued developing it on my own. My work since
+then (June 2026 onwards, visible in the commit history):
+
+* **Security hardening:** bcrypt password hashing, required strong JWT secrets,
+  username validation to block path traversal, password length limits, sanitized
+  error responses, and removal of leaked credentials and personal data from git.
+* **Multi-tenant isolation:** per-user FAISS indexes, owner filtering on every
+  search, and replacement of stale chunks when a file is re-uploaded.
+* **Data layer:** migrated user and document storage from flat JSON files to
+  SQLite with SQLAlchemy.
+* **RAG improvements:** page-by-page PDF extraction for page-level citations, an
+  in-memory index cache, a grounded prompt that refuses to answer from outside
+  the documents, and fixes to embedding-dimension and CORS issues.
+* **Engineering quality:** structured JSON logging, configurable models and
+  chunking, a pytest API test suite, and pinned dependencies.
+* **Deployment & docs:** deployed the app on Render with automatic deploys from
+  GitHub, recorded a demo video, and rewrote this README.
+
+---
+
 ## ✨ What It Does
 
 | Feature | Details |
