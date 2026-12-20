@@ -26,7 +26,7 @@ from logger_setup import setup_json_logging
 # Initialize structured JSON logging
 setup_json_logging()
 
-from ingest import ingest_file, PatchedGoogleGenerativeAIEmbeddings, EMBEDDING_MODEL, user_faiss_path, EMBEDDING_DIM
+from ingest import ingest_file, PatchedGoogleGenerativeAIEmbeddings, EMBEDDING_MODEL, CHAT_MODEL, user_faiss_path, EMBEDDING_DIM
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -232,8 +232,8 @@ def search_documents(req: SearchRequest, current_user: str = Depends(get_current
             vector_store = FAISS.load_local(user_db_path, embeddings, allow_dangerous_deserialization=True)
             _vector_store_cache[current_user] = vector_store
         
-        # Using gemini-2.5-flash-lite (high free tier quota)
-        llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.3, max_retries=3)
+        # Chat model is configurable via GEMINI_CHAT_MODEL
+        llm = ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0.3, max_retries=3)
         
         # Define a grounded QA prompt to prevent hallucinations
         qa_prompt_template = (
@@ -305,8 +305,8 @@ def generate_cross_summary(selection: DocumentSelection, current_user: str = Dep
         combined_text = ""
         for d in selected_docs: combined_text += f"- File: {d.filename} ({d.category}): {d.summary}\n"
         
-        # Using gemini-2.5-flash-lite (high free tier quota)
-        llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.3, max_retries=3)
+        # Chat model is configurable via GEMINI_CHAT_MODEL
+        llm = ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0.3, max_retries=3)
         
         prompt = f"You are an Intelligence Analyst. Write a connection report based ONLY on these documents:\n{combined_text}\nIdentify relationships and combine information."
         

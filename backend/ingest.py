@@ -83,6 +83,7 @@ class PatchedGoogleGenerativeAIEmbeddings(GoogleGenerativeAIEmbeddings):
                     raise e
 
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "models/gemini-embedding-001")
+CHAT_MODEL = os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite")
 
 RAG_CHUNK_SIZE = int(os.getenv("RAG_CHUNK_SIZE", "1500"))
 RAG_CHUNK_OVERLAP = int(os.getenv("RAG_CHUNK_OVERLAP", "150"))
@@ -98,7 +99,7 @@ def _parse_category(raw: str) -> str:
     return "General"
 
 def process_image_with_gemini(image_path):
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0, max_retries=3)
+    llm = ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0, max_retries=3)
 
     with open(image_path, "rb") as image_file:
         image_data = base64.b64encode(image_file.read()).decode("utf-8")
@@ -192,8 +193,8 @@ def ingest_file(file_path, username, original_filename=None):
                      for page_num, text in pdf_pages]
             raw_text = "\n".join(text for _, text in pdf_pages)
             
-            # Use gemini-2.5-flash-lite (high free tier quota)
-            llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0, max_retries=3)
+            # Chat model is configurable via GEMINI_CHAT_MODEL
+            llm = ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0, max_retries=3)
             try:
                 # Prompt strictly to avoid preamble in category
                 prompt = (
