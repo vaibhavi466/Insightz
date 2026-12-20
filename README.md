@@ -172,6 +172,14 @@ Insightz/
 6. **Open the Console:**
    Go to **http://127.0.0.1:8000**. FastAPI serves the frontend from the same address, so no separate frontend server is needed.
 
+### Running Tests
+
+The API tests cover the health check, sign-up validation, the sign-up and login flow, and protection of authenticated routes. They use a separate throwaway SQLite database and make no Gemini calls. From `backend/`, with your `.env` in place:
+
+```bash
+python -m pytest -q tests
+```
+
 ---
 
 ## ⚙️ Environment Variables

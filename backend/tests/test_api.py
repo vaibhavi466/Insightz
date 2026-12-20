@@ -1,3 +1,4 @@
+import os
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -5,9 +6,7 @@ from sqlalchemy.orm import sessionmaker
 from database import Base, get_db
 from main import app
 
-import os
-
-TEST_DB_FILE = "test_insightz.db"
+TEST_DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_insightz.db")
 
 # Setup isolated file-based SQLite database for API integration tests
 engine = create_engine(
@@ -28,6 +27,9 @@ app.dependency_overrides[get_db] = override_get_db
 
 @pytest.fixture(autouse=True)
 def init_test_db():
+    # Close pooled connections before touching the file: deleting a SQLite file
+    # that still has an open connection leaves that connection read-only.
+    engine.dispose()
     # Remove existing test db if any left over
     if os.path.exists(TEST_DB_FILE):
         try:
@@ -38,7 +40,8 @@ def init_test_db():
     Base.metadata.create_all(bind=engine)
     yield
     Base.metadata.drop_all(bind=engine)
-    
+    engine.dispose()
+
     # Clean up test db file
     if os.path.exists(TEST_DB_FILE):
         try:
