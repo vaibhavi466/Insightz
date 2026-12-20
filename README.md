@@ -6,6 +6,10 @@
 [![LangChain Badge](https://img.shields.io/badge/LangChain-1C3C3A?style=for-the-badge&logo=chainlink&logoColor=white)](https://langchain.com)
 [![HTML5 & JS Badge](https://img.shields.io/badge/HTML5%20%26%20JS-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
 
+### 🚀 [Live Demo → insightz-ztez.onrender.com](https://insightz-ztez.onrender.com)
+
+> Hosted on Render's free tier: the first visit after a quiet period can take about a minute to wake up, and demo accounts and uploads reset whenever the server restarts.
+
 Insightz is a high-performance, multi-tenant Retrieval-Augmented Generation (RAG) application. It securely ingests unstructured multi-modal files (PDFs, Images, Notes), performs zero-shot document classification, and provides grounded Q&A capabilities with precise, audit-ready citations.
 
 ![App Screenshot](docs/hero.png)
