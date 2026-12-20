@@ -11,6 +11,12 @@
 
 > Hosted on Render's free tier: the first visit after a quiet period can take about a minute to wake up, and demo accounts and uploads reset whenever the server restarts.
 
+### ▶️ Demo Video (1:39, no audio)
+
+A full walkthrough: upload, AI summaries, cited answers, the "not in the documents" guardrail and cross-document analysis.
+
+https://github.com/user-attachments/assets/7a92d3e3-4a05-4934-9a22-e83190a241af
+
 Insightz is a multi-tenant Retrieval-Augmented Generation (RAG) application. Users upload PDFs and images into a private library; Insightz extracts the text page by page, classifies and summarizes each document, and indexes it for semantic search. Questions are answered **only from the user's own documents**, with a citation to the exact file and page, and the system says so plainly when the answer isn't in the documents.
 
 ![App Screenshot](docs/hero.png)
